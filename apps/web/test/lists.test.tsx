@@ -1,5 +1,5 @@
 import type { ClaimDto, ClaimStatus, Page } from '@claimflow/contracts';
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { api } from '../src/api/claimflow';
@@ -269,12 +269,14 @@ describe('All claims', () => {
     mocked.listAllClaims.mockResolvedValue(page([]));
     renderApp('/admin/claims?status=APPROVED');
     expect(await screen.findByLabelText('Status')).toHaveValue('APPROVED');
+    // The selector renders before the list's load effect has run, so wait for
+    // the loaded result before checking what was requested.
+    expect(await screen.findByText('No approved claims.')).toBeInTheDocument();
     expect(mocked.listAllClaims).toHaveBeenCalledWith(
       'APPROVED',
       undefined,
       expect.any(AbortSignal),
     );
-    expect(await screen.findByText('No approved claims.')).toBeInTheDocument();
   });
 
   it('treats an unknown status as all claims and returns to all on request', async () => {
@@ -289,11 +291,17 @@ describe('All claims', () => {
     await user.selectOptions(screen.getByLabelText('Status'), 'REJECTED');
     expect(await screen.findByText('No rejected claims.')).toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText('Status'), '');
-    expect(mocked.listAllClaims).toHaveBeenLastCalledWith(
-      undefined,
-      undefined,
-      expect.any(AbortSignal),
+    // The reload for the cleared filter starts after the selection renders.
+    await waitFor(() =>
+      expect(mocked.listAllClaims).toHaveBeenLastCalledWith(
+        undefined,
+        undefined,
+        expect.any(AbortSignal),
+      ),
     );
+    expect(
+      await screen.findByText('There are no claims yet.'),
+    ).toBeInTheDocument();
   });
 
   it('drops a slow response that arrives after the filter changed', async () => {

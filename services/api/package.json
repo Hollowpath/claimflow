@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --conditions=source --clear-screen=false src/main.ts",
+    "demo": "tsx --conditions=source src/main.ts --demo",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js --serve-web",
     "reset-data": "tsx --conditions=source src/reset-data.ts",

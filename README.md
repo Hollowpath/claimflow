@@ -9,17 +9,39 @@ ClaimFlow manages employee expense claims from submission to reimbursement. Empl
 
 This is a portfolio project, not a production system: see [Current limitations](#current-limitations) and the [portfolio readiness record](docs/engineering-readiness.md) for what has and has not been verified.
 
+## Five-minute demo (no AWS, no sign-in)
+
+```text
+npm install
+npm run demo
+```
+
+Open http://localhost:5173 and click **Open Ben Tan's review queue (demo)** (or go straight to http://localhost:5173/demo/review). Then:
+
+1. Open **Harbour Rail**, Aisha's submitted RM 450 train claim, and open its fictional receipt.
+2. Click **Start review**, then **Approve** with the comment box empty. Focus moves to the comment field, and nothing is recorded.
+3. Write a comment and approve. The **History** section now shows who started the review, who decided, when, and the comment.
+4. Use **Signed in as** to switch to **Aisha Rahman** to see her rejected claim (Lantern Kitchen, with the reviewer's comment saying what to fix) and her paid claim (Northgate Office Supply, with the full history through payment). Switch to **Dan Wong** to see all three.
+
+`npm run demo` keeps its data in `.local/demo/`, separate from `npm run dev`, and recreates the three sample claims every time it starts, so each run begins at the same point. It only wipes a folder that it created (marked by a `.claimflow-demo` file) and refuses any other non-empty folder. It uses the same ports as `npm run dev` (3001 and 5173), so stop one before starting the other. The demo user shortcut exists only in local sample-user mode; deployed sign-in through Cognito is unchanged.
+
+A Playwright test drives the manager path at phone width against the real local UI and API, with its own data on ports 3101 and 5174: `npm run test:e2e` (the first run needs `npx playwright install chromium`). It stops with a message if either port is in use. See [Testing](docs/testing.md).
+
 ## Screenshots
 
-| My claims                                                   | Claim detail with history                                                                |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| ![An employee's claim list](docs/screenshots/my-claims.png) | ![A paid claim with receipt and full history](docs/screenshots/claim-detail-history.png) |
+![A paid claim's details and history. The reviewer and the history table are outlined.](docs/screenshots/claim-detail-history.png)
 
-| Manager review queue                                           | Administrator category policy                                                    |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| ![A manager's review queue](docs/screenshots/review-queue.png) | ![Category limits and receipt thresholds](docs/screenshots/categories-admin.png) |
+The outlined parts show two documented decisions (see the [domain model](docs/domain-model.md)): the **Reviewer** is copied from the employee's profile at each submission, so the claim records who it was routed to; and the **History** is append-only, so every start, decision, and payment stays attributed to who did it and when.
 
-Screenshots were captured from the application running in local demo mode with fictional sample users and claims. They are not from the deployed AWS site.
+| My claims (Aisha's three demo claims)                       | Manager review queue                                           |
+| ----------------------------------------------------------- | -------------------------------------------------------------- |
+| ![An employee's claim list](docs/screenshots/my-claims.png) | ![A manager's review queue](docs/screenshots/review-queue.png) |
+
+| Administrator category policy                                                    |
+| -------------------------------------------------------------------------------- |
+| ![Category limits and receipt thresholds](docs/screenshots/categories-admin.png) |
+
+Screenshots were captured from `npm run demo` (local demo mode) with fictional sample users and claims. They are not from the deployed AWS site. The category screenshot predates the demo scenario.
 
 ## Engineering highlights
 
