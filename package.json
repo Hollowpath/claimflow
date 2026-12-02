@@ -25,6 +25,8 @@
   ],
   "scripts": {
     "dev": "concurrently --names api,web --prefix-colors cyan,magenta --kill-others-on-fail \"npm run dev -w @claimflow/api\" \"npm run dev -w @claimflow/web\"",
+    "demo": "concurrently --names api,web --prefix-colors cyan,magenta --kill-others-on-fail \"npm run demo -w @claimflow/api\" \"npm run dev -w @claimflow/web\"",
+    "test:e2e": "node e2e/run.mjs",
     "build": "npm run build --workspaces --if-present",
     "start": "npm run start -w @claimflow/api",
     "reset-data": "npm run reset-data -w @claimflow/api",
@@ -34,10 +36,11 @@
     "lint": "eslint .",
     "test": "npm run test --workspaces --if-present",
     "test:coverage": "npm run test:coverage --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p e2e/tsconfig.json --noEmit"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.6",
     "@vitest/coverage-v8": "^5.0.5",
     "concurrently": "^10.0.6",

@@ -11,11 +11,13 @@ const noticesPath = fileURLToPath(
 );
 const apiTarget = process.env.CLAIMFLOW_API_URL ?? 'http://127.0.0.1:3001';
 
+const webPort = Number(process.env.CLAIMFLOW_WEB_PORT ?? 5173);
+
 export default defineConfig({
   plugins: [react(), thirdPartyNotices(noticesPath)],
   resolve: { conditions: ['source', ...defaultClientConditions] },
   server: {
-    port: 5173,
+    port: webPort,
     strictPort: true,
     proxy: { '/api': { target: apiTarget } },
   },

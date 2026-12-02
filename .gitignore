@@ -13,3 +13,7 @@ coverage/
 
 # Local working notes, not part of the project.
 start/
+
+# Playwright output
+test-results/
+playwright-report/

@@ -7,8 +7,15 @@ import CardContent from '@mui/material/CardContent';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useState } from 'react';
-import { Navigate, Route, Routes } from 'react-router';
+import { useEffect, useState } from 'react';
+import {
+  Link as RouterLink,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router';
 
 import { Layout } from './components/layout';
 import { RequireRole, StartPageLink } from './components/require-role';
@@ -46,6 +53,11 @@ export function App() {
 
 function SignedInRoutes() {
   const { user, authMode, accountNotConfigured } = useSession();
+  const { pathname } = useLocation();
+  // Local mode only: with Cognito this path is just an unknown page.
+  if (authMode === 'local' && pathname === demoReviewPath) {
+    return <DemoReview />;
+  }
   if (user === null) {
     if (authMode !== 'cognito') {
       return <ChooseUser />;
@@ -171,6 +183,52 @@ function AccountNotConfigured() {
   );
 }
 
+/** Opens Ben Tan's review queue directly; local sample users only. */
+const demoReviewPath = '/demo/review';
+const demoManagerId = 'u-ben';
+
+function DemoReview() {
+  const { user, session, selectUser } = useSession();
+  const navigate = useNavigate();
+  const [failed, setFailed] = useState(false);
+  const hasManager = session.users.some((u) => u.userId === demoManagerId);
+
+  useEffect(() => {
+    if (!hasManager) {
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      try {
+        if (user?.userId !== demoManagerId) {
+          await selectUser(demoManagerId);
+        }
+        if (!cancelled) {
+          void navigate('/review', { replace: true });
+        }
+      } catch {
+        if (!cancelled) {
+          setFailed(true);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // Run once per visit; selecting the user changes `user` and `session`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (!hasManager || failed) {
+    return (
+      <EmptyState title="The demo manager is not available.">
+        <StartPageLink />
+      </EmptyState>
+    );
+  }
+  return <Loading label="Opening Ben Tan's review queue�" />;
+}
+
 function ChooseUser() {
   const { session, selectUser, switching } = useSession();
   return (
@@ -183,6 +241,13 @@ function ChooseUser() {
         Choose one to work in ClaimFlow with that person&apos;s role. You can
         switch at any time from the header.
       </Typography>
+      {session.users.some((u) => u.userId === demoManagerId) && (
+        <Box>
+          <Button variant="outlined" component={RouterLink} to={demoReviewPath}>
+            Open Ben Tan&apos;s review queue (demo)
+          </Button>
+        </Box>
+      )}
       <Box
         component="ul"
         sx={{

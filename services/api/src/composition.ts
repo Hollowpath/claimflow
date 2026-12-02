@@ -6,7 +6,10 @@ import {
   LocalClaimRepository,
   LocalIdempotencyStore,
 } from './adapters/local/local-repositories.js';
-import { JsonDatabase } from './adapters/local/json-database.js';
+import {
+  JsonDatabase,
+  type DatabaseState,
+} from './adapters/local/json-database.js';
 import { seedState, seedUsers } from './adapters/local/seed.js';
 import {
   JsonLogger,
@@ -32,6 +35,8 @@ export interface Application {
 
 export interface LocalApplicationOptions {
   readonly dataDirectory: string;
+  /** Initial data when no database file exists yet; defaults to categories only. */
+  readonly seed?: DatabaseState;
   readonly clock?: Clock;
   readonly ids?: IdGenerator;
   readonly logger?: Logger;
@@ -48,12 +53,16 @@ export function localDataPaths(dataDirectory: string) {
 /** Wires the application services to the local JSON and file adapters. */
 export async function createLocalApplication({
   dataDirectory,
+  seed,
   clock = systemClock,
   ids = uuidGenerator,
   logger = new JsonLogger(),
 }: LocalApplicationOptions): Promise<Application> {
   const paths = localDataPaths(dataDirectory);
-  const db = await JsonDatabase.open(paths.database, seedState);
+  const db = await JsonDatabase.open(
+    paths.database,
+    seed === undefined ? seedState : () => seed,
+  );
 
   const claims = new LocalClaimRepository(db);
   const categories = new LocalCategoryRepository(db);

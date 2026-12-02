@@ -8,3 +8,7 @@ package-lock.json
 # Generated CDK output
 **/cdk.out/
 **/.cdk.staging/
+
+# Playwright output
+test-results/
+playwright-report/
