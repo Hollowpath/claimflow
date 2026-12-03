@@ -84,8 +84,11 @@ Inactive categories cannot be chosen for new claims or when changing a draft's c
 
 ## Receipts
 
-The server measures each upload itself: it checks the type against the file's leading bytes, enforces the size limit, computes the SHA-256 checksum, and sanitizes the file name. Attaching an upload requires the client to declare the content type, size, and checksum; the server checks them against what it stored, re-hashes the stored bytes, and only lets the owner attach their own unused upload to their own draft.
+The server checks each upload itself, and attaching one requires the client to declare the content type, size, and checksum. Only the owner can attach their own unused upload to their own draft. The two runtimes verify the file differently:
+
+- **Local runtime:** the server receives the whole file, checks the type against its leading bytes, enforces the size limit, computes the SHA-256 checksum, and sanitizes the file name. On attach it compares the declaration with what it stored and re-hashes all the stored bytes.
+- **AWS runtime:** the API never receives the file. On attach it reads the S3 object's metadata, checks the stored SHA-256 checksum and size against the declaration, and reads only the first 16 bytes (a ranged read) to identify the file type. It does not re-hash the full object.
 
 ## Concurrency and idempotency
 
-Every mutation names the version it expects. A stale version, or a concurrent write that lands first, fails with `VERSION_CONFLICT` instead of overwriting the newer data. Retryable requests carry an `Idempotency-Key`; a retry returns the original response and never applies the change twice (see [the API](api.md)).
+Every mutation of an existing claim or category (edit, delete, lifecycle actions, and attaching or removing a receipt) names the version it expects; creating a claim or category does not. A stale version, or a concurrent write that lands first, fails with `VERSION_CONFLICT` instead of overwriting the newer data. Retryable requests carry an `Idempotency-Key`; a retry returns the original response and never applies the change twice (see [the API](api.md)).
