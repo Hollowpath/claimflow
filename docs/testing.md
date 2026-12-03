@@ -86,7 +86,7 @@ Shared helpers: [`services/api/test/support.ts`](../services/api/test/support.ts
 
 ## Local end-to-end steps
 
-With `npm run dev` running, perform the workflow described in the [README](../README.md):
+These steps use the from-scratch `npm run dev` workflow ([Running](local-development.md#running)): with a fresh data directory the app starts with no claims, and you create every claim yourself; later runs reuse the existing `.local/` data (run `npm run reset-data` for a clean start). They do not use the seeded `npm run demo` ([portfolio demo](local-development.md#portfolio-demo)), which recreates three sample claims on each start and is not the data these steps assume. With `npm run dev` running, perform the workflow described in the [README](../README.md#end-to-end-workflow):
 
 1. Create and edit a draft, and attach a receipt.
 2. Submit the claim, start the review as the assigned manager, and approve or reject it with a comment.
