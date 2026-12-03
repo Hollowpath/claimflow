@@ -21,6 +21,8 @@ npm run dev
 
 Open http://localhost:5173 and choose a user. Both servers stop with Ctrl+C.
 
+This is the from-scratch workflow. With a fresh data directory it starts with no claims (only the default categories), so you create every claim yourself. Later runs reuse the existing `.local/` data, so claims you created earlier are still there until you run `npm run reset-data`. The [local end-to-end steps](testing.md#local-end-to-end-steps) in the testing guide walk through it. The seeded [portfolio demo](#portfolio-demo) below is a separate command with its own data.
+
 The workspaces import each other's TypeScript sources directly (the `source` export condition), so no build step is needed during development.
 
 To run the production build as one process that serves both the app and the API:
@@ -30,9 +32,9 @@ npm run build
 npm start        # http://localhost:3001
 ```
 
-### Demo mode
+### Portfolio demo
 
-`npm run demo` starts the same two processes with sample claims in `.local/demo/` instead of `.local/`, so your own local data is untouched. Each start recreates that folder's database and receipts from `services/api/src/adapters/local/demo-seed.ts`: a submitted claim assigned to Ben Tan, a rejected claim with a comment saying what to fix, and a paid claim. It refuses to use a non-empty folder that it did not create (it has no `.claimflow-demo` marker). `http://localhost:5173/demo/review` signs in as Ben Tan and opens the review queue; it works only with sample-user sign-in.
+`npm run demo` starts the same two processes with sample claims in `.local/demo/` instead of `.local/`, so your own local data from `npm run dev` is untouched. Each start recreates that folder's database and receipts from `services/api/src/adapters/local/demo-seed.ts`: a submitted claim assigned to Ben Tan, a rejected claim with a comment saying what to fix, and a paid claim. It refuses to use a non-empty folder that it did not create (it has no `.claimflow-demo` marker). `http://localhost:5173/demo/review` signs in as Ben Tan and opens the review queue; it works only with sample-user sign-in.
 
 `npm run test:e2e` runs the Playwright test on ports 3101 (API) and 5174 (web) with data in `.local/e2e/`. It checks the ports first and stops if either is in use. Install the browser once with `npx playwright install chromium`.
 
