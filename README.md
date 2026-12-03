@@ -5,7 +5,7 @@
 
 ClaimFlow manages employee expense claims from submission to reimbursement. Employees record expenses and attach receipts, managers review and decide on the claims assigned to them, and finance administrators maintain category policy and mark approved claims as paid. Every accepted change is authorized on the server and recorded in a history whose entries are never edited. Deleting an eligible draft (one that was never submitted) deletes its history with it.
 
-**Live site:** [ClaimFlow on AWS](https://d3vq4pyeoivioy.cloudfront.net) (serverless, `ap-southeast-1`). Sign-in uses Amazon Cognito, and accounts are created by an administrator, so the site is not open to self-registration. **Local demo mode** (`npm run dev`, below) runs the same application on your machine with selectable sample users and JSON-file storage, needs no AWS account, and is for development and evaluation only. Sample identities, organizations, claims, and transactions anywhere in this project are fictional. See [AWS deployment](#aws-deployment) for how the two differ.
+**Live site:** [ClaimFlow on AWS](https://d3vq4pyeoivioy.cloudfront.net) (serverless, `ap-southeast-1`). Sign-in uses Amazon Cognito, and accounts are created by an administrator, so the site is not open to self-registration. **Local development** (`npm run dev`, see [Local development](docs/local-development.md#running)) runs the same application on your machine with selectable sample users and JSON-file storage. With a fresh data directory it starts with no claims, and later runs reuse the existing `.local/` data. The **portfolio demo** (`npm run demo`, below) runs it with three seeded sample claims. Neither needs an AWS account, and both are for development and evaluation only. Sample identities, organizations, claims, and transactions anywhere in this project are fictional. See [AWS deployment](#aws-deployment) for how the two differ.
 
 This is a portfolio project, not a production system: see [Current limitations](#current-limitations) and the [portfolio readiness record](docs/engineering-readiness.md) for what has and has not been verified.
 
@@ -41,7 +41,7 @@ The outlined parts show two documented decisions (see the [domain model](docs/do
 | -------------------------------------------------------------------------------- |
 | ![Category limits and receipt thresholds](docs/screenshots/categories-admin.png) |
 
-Screenshots were captured from `npm run demo` (local demo mode) with fictional sample users and claims. They are not from the deployed AWS site. The category screenshot predates the demo scenario.
+Screenshots were captured from `npm run demo` (the portfolio demo) with fictional sample users and claims. They are not from the deployed AWS site. The category screenshot predates the demo scenario.
 
 ## Engineering highlights
 

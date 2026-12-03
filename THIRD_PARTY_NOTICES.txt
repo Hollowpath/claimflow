@@ -17,31 +17,31 @@ are copied from the license files shipped in the installed packages.
 Included packages (62)
 ----------------------
 
-@aws-sdk/checksums@3.1001.7                          Apache-2.0   lambda
-@aws-sdk/client-dynamodb@3.1159.0                    Apache-2.0   lambda
-@aws-sdk/client-eventbridge@3.1159.0                 Apache-2.0   lambda
-@aws-sdk/client-s3@3.1159.0                          Apache-2.0   lambda
-@aws-sdk/core@3.978.7                                Apache-2.0   lambda
-@aws-sdk/credential-provider-env@3.972.78            Apache-2.0   lambda
-@aws-sdk/credential-provider-http@3.972.80           Apache-2.0   lambda
-@aws-sdk/credential-provider-ini@3.973.23            Apache-2.0   lambda
-@aws-sdk/credential-provider-login@3.972.85          Apache-2.0   lambda
-@aws-sdk/credential-provider-node@3.972.90           Apache-2.0   lambda
-@aws-sdk/credential-provider-process@3.972.78        Apache-2.0   lambda
-@aws-sdk/credential-provider-sso@3.973.22            Apache-2.0   lambda
-@aws-sdk/credential-provider-web-identity@3.972.84   Apache-2.0   lambda
-@aws-sdk/dynamodb-codec@3.973.52                     Apache-2.0   lambda
+@aws-sdk/checksums@3.1002.7                          Apache-2.0   lambda
+@aws-sdk/client-dynamodb@3.1184.0                    Apache-2.0   lambda
+@aws-sdk/client-eventbridge@3.1184.0                 Apache-2.0   lambda
+@aws-sdk/client-s3@3.1184.0                          Apache-2.0   lambda
+@aws-sdk/core@3.981.2                                Apache-2.0   lambda
+@aws-sdk/credential-provider-env@3.972.86            Apache-2.0   lambda
+@aws-sdk/credential-provider-http@3.972.89           Apache-2.0   lambda
+@aws-sdk/credential-provider-ini@3.973.33            Apache-2.0   lambda
+@aws-sdk/credential-provider-login@3.972.94          Apache-2.0   lambda
+@aws-sdk/credential-provider-node@3.972.100           Apache-2.0   lambda
+@aws-sdk/credential-provider-process@3.972.86        Apache-2.0   lambda
+@aws-sdk/credential-provider-sso@3.973.30            Apache-2.0   lambda
+@aws-sdk/credential-provider-web-identity@3.972.92   Apache-2.0   lambda
+@aws-sdk/dynamodb-codec@3.973.61                     Apache-2.0   lambda
 @aws-sdk/endpoint-cache@3.972.11                     Apache-2.0   lambda
-@aws-sdk/lib-dynamodb@3.1159.0                       Apache-2.0   lambda
-@aws-sdk/middleware-endpoint-discovery@3.972.36      Apache-2.0   lambda
-@aws-sdk/middleware-sdk-s3@3.972.83                  Apache-2.0   lambda
-@aws-sdk/nested-clients@3.997.52                     Apache-2.0   lambda
-@aws-sdk/s3-presigned-post@3.1159.0                  Apache-2.0   lambda
-@aws-sdk/s3-request-presigner@3.1159.0               Apache-2.0   lambda
-@aws-sdk/signature-v4-multi-region@3.996.50          Apache-2.0   lambda
-@aws-sdk/token-providers@3.1159.0                    Apache-2.0   lambda
+@aws-sdk/lib-dynamodb@3.1184.0                       Apache-2.0   lambda
+@aws-sdk/middleware-endpoint-discovery@3.972.40      Apache-2.0   lambda
+@aws-sdk/middleware-sdk-s3@3.972.92                  Apache-2.0   lambda
+@aws-sdk/nested-clients@3.998.5                     Apache-2.0   lambda
+@aws-sdk/s3-presigned-post@3.1184.0                  Apache-2.0   lambda
+@aws-sdk/s3-request-presigner@3.1184.0               Apache-2.0   lambda
+@aws-sdk/signature-v4-multi-region@3.996.52          Apache-2.0   lambda
+@aws-sdk/token-providers@3.1177.0                    Apache-2.0   lambda
 @aws-sdk/util-dynamodb@3.996.9                       Apache-2.0   lambda
-@aws-sdk/xml-builder@3.972.42                        Apache-2.0   lambda
+@aws-sdk/xml-builder@3.972.43                        Apache-2.0   lambda
 @aws/lambda-invoke-store@0.3.0                       Apache-2.0   lambda
 @babel/runtime@7.29.10                               MIT          web
 @emotion/cache@11.14.0                               MIT          web
@@ -55,17 +55,17 @@ Included packages (62)
 @emotion/unitless@0.10.0                             MIT          web
 @emotion/use-insertion-effect-with-fallbacks@1.2.0   MIT          web
 @emotion/utils@1.4.2                                 MIT          web
-@mui/material@9.5.0                                  MIT          web
-@mui/private-theming@9.5.0                           MIT          web
-@mui/styled-engine@9.5.0                             MIT          web
-@mui/system@9.5.0                                    MIT          web
-@mui/utils@9.5.0                                     MIT          web
-@smithy/core@3.37.0                                  Apache-2.0   lambda
+@mui/material@9.6.0                                  MIT          web
+@mui/private-theming@9.6.0                           MIT          web
+@mui/styled-engine@9.6.0                             MIT          web
+@mui/system@9.6.0                                    MIT          web
+@mui/utils@9.6.0                                     MIT          web
+@smithy/core@3.41.1                                  Apache-2.0   lambda
 @smithy/credential-provider-imds@4.5.2               Apache-2.0   lambda
-@smithy/node-http-handler@4.13.0                     Apache-2.0   lambda
-@smithy/signature-v4@5.7.4                           Apache-2.0   lambda
-@smithy/types@4.19.0                                 Apache-2.0   lambda
-bowser@2.14.1                                        MIT          lambda
+@smithy/node-http-handler@4.14.2                     Apache-2.0   lambda
+@smithy/signature-v4@5.7.5                           Apache-2.0   lambda
+@smithy/types@4.20.0                                 Apache-2.0   lambda
+bowser@2.15.1                                        MIT          lambda
 clsx@2.1.1                                           MIT          web
 hoist-non-react-statics@3.3.2                        BSD-3-Clause web
 mnemonist@0.38.3                                     MIT          lambda
@@ -74,7 +74,7 @@ react@19.3.1                                         MIT          web
 react-dom@19.3.1                                     MIT          web
 react-is@16.13.1                                     MIT          web
 react-is@19.3.1                                      MIT          web
-react-router@8.5.1                                   MIT          web
+react-router@8.5.3                                   MIT          web
 react-transition-group@4.4.5                         BSD-3-Clause web
 scheduler@0.28.0                                     MIT          web
 stylis@4.2.0                                         MIT          web
@@ -84,24 +84,24 @@ The following packages declare the license shown above in their package.json but
 ship no separate license file. They are published by the same project as the
 other @aws-sdk packages, whose Apache License 2.0 text is reproduced below.
 
-  @aws-sdk/credential-provider-http@3.972.80 (Apache-2.0)
-  @aws-sdk/credential-provider-login@3.972.85 (Apache-2.0)
-  @aws-sdk/nested-clients@3.997.52 (Apache-2.0)
+  @aws-sdk/credential-provider-http@3.972.89 (Apache-2.0)
+  @aws-sdk/credential-provider-login@3.972.94 (Apache-2.0)
+  @aws-sdk/nested-clients@3.998.5 (Apache-2.0)
 
 License and notice texts
 ------------------------
 
 [1] License (Apache-2.0) applying to:
-    @aws-sdk/checksums@3.1001.7
-    @aws-sdk/credential-provider-process@3.972.78
-    @aws-sdk/credential-provider-sso@3.973.22
-    @aws-sdk/credential-provider-web-identity@3.972.84
-    @aws-sdk/middleware-sdk-s3@3.972.83
-    @aws-sdk/s3-presigned-post@3.1159.0
-    @aws-sdk/s3-request-presigner@3.1159.0
-    @aws-sdk/signature-v4-multi-region@3.996.50
-    @smithy/core@3.37.0
-    @smithy/types@4.19.0
+    @aws-sdk/checksums@3.1002.7
+    @aws-sdk/credential-provider-process@3.972.86
+    @aws-sdk/credential-provider-sso@3.973.30
+    @aws-sdk/credential-provider-web-identity@3.972.92
+    @aws-sdk/middleware-sdk-s3@3.972.92
+    @aws-sdk/s3-presigned-post@3.1184.0
+    @aws-sdk/s3-request-presigner@3.1184.0
+    @aws-sdk/signature-v4-multi-region@3.996.52
+    @smithy/core@3.41.1
+    @smithy/types@4.20.0
 
 Apache License
                            Version 2.0, January 2004
@@ -308,21 +308,21 @@ Apache License
 ________________________________________________________________________________
 
 [2] License (Apache-2.0) applying to:
-    @aws-sdk/client-dynamodb@3.1159.0
-    @aws-sdk/client-eventbridge@3.1159.0
-    @aws-sdk/client-s3@3.1159.0
-    @aws-sdk/credential-provider-env@3.972.78
-    @aws-sdk/credential-provider-ini@3.973.23
-    @aws-sdk/credential-provider-node@3.972.90
-    @aws-sdk/dynamodb-codec@3.973.52
-    @aws-sdk/lib-dynamodb@3.1159.0
-    @aws-sdk/middleware-endpoint-discovery@3.972.36
-    @aws-sdk/token-providers@3.1159.0
+    @aws-sdk/client-dynamodb@3.1184.0
+    @aws-sdk/client-eventbridge@3.1184.0
+    @aws-sdk/client-s3@3.1184.0
+    @aws-sdk/credential-provider-env@3.972.86
+    @aws-sdk/credential-provider-ini@3.973.33
+    @aws-sdk/credential-provider-node@3.972.100
+    @aws-sdk/dynamodb-codec@3.973.61
+    @aws-sdk/lib-dynamodb@3.1184.0
+    @aws-sdk/middleware-endpoint-discovery@3.972.40
+    @aws-sdk/token-providers@3.1177.0
     @aws-sdk/util-dynamodb@3.996.9
-    @aws-sdk/xml-builder@3.972.42
+    @aws-sdk/xml-builder@3.972.43
     @smithy/credential-provider-imds@4.5.2
-    @smithy/node-http-handler@4.13.0
-    @smithy/signature-v4@5.7.4
+    @smithy/node-http-handler@4.14.2
+    @smithy/signature-v4@5.7.5
 
 Apache License
                            Version 2.0, January 2004
@@ -529,7 +529,7 @@ Apache License
 ________________________________________________________________________________
 
 [3] License (Apache-2.0) applying to:
-    @aws-sdk/core@3.978.7
+    @aws-sdk/core@3.981.2
 
 Apache License
                            Version 2.0, January 2004
@@ -1123,7 +1123,7 @@ Apache License
 ________________________________________________________________________________
 
 [6] License (MIT) applying to:
-    bowser@2.14.1
+    bowser@2.15.1
 
 Copyright 2015, Dustin Diaz (the "Original Author")
 All rights reserved.
@@ -1251,7 +1251,7 @@ SOFTWARE.
 ________________________________________________________________________________
 
 [10] License (MIT) applying to:
-    react-router@8.5.1
+    react-router@8.5.3
 
 MIT License
 
@@ -1372,11 +1372,11 @@ SOFTWARE.
 ________________________________________________________________________________
 
 [14] License (MIT) applying to:
-    @mui/material@9.5.0
-    @mui/private-theming@9.5.0
-    @mui/styled-engine@9.5.0
-    @mui/system@9.5.0
-    @mui/utils@9.5.0
+    @mui/material@9.6.0
+    @mui/private-theming@9.6.0
+    @mui/styled-engine@9.6.0
+    @mui/system@9.6.0
+    @mui/utils@9.6.0
 
 MIT License
 
