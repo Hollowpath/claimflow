@@ -55,8 +55,31 @@ export function Layout({ children }: { readonly children: ReactNode }) {
             to="/"
             underline="none"
             color="inherit"
-            sx={{ fontWeight: 700, fontSize: '1.25rem' }}
+            sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 1,
+              fontWeight: 700,
+              fontSize: '1.25rem',
+              letterSpacing: '-0.01em',
+            }}
           >
+            <Box
+              component="svg"
+              aria-hidden
+              viewBox="0 0 32 32"
+              sx={{ width: 24, height: 24, color: 'primary.main' }}
+            >
+              <rect width="32" height="32" rx="8" fill="currentColor" />
+              <path
+                d="M9 17l5 5 9-11"
+                stroke="var(--mui-palette-primary-contrastText)"
+                strokeWidth="3.5"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </Box>
             ClaimFlow
           </Link>
           {user !== null && (

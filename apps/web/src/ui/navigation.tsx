@@ -75,7 +75,15 @@ export function NavItem({
         to={to}
         end={end}
         color="inherit"
-        sx={{ '&[aria-current="page"]': { bgcolor: 'action.selected' } }}
+        sx={{
+          borderRadius: 1,
+          // The current page is marked with an ink rule, not only a fill.
+          '&[aria-current="page"]': {
+            bgcolor: 'action.hover',
+            boxShadow: (theme) =>
+              `inset 0 -2px 0 ${(theme.vars ?? theme).palette.primary.main}`,
+          },
+        }}
       >
         {children}
       </Button>

@@ -35,7 +35,8 @@ export function DataTable({
             left: 0,
             minWidth: 160,
             zIndex: 1,
-            bgcolor: 'background.paper',
+            // Tables sit on the page canvas, so the pinned column matches it.
+            bgcolor: 'background.default',
           },
         }}
       >

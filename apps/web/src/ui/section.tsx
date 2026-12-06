@@ -12,16 +12,26 @@ export function Section({
   id,
   title,
   children,
+  emphasis = false,
 }: {
   /** Used to build the heading id that labels the region. */
   readonly id: string;
   readonly title: string;
   readonly children: ReactNode;
+  /** An ink-blue rule on top marks the panel where the reader acts. */
+  readonly emphasis?: boolean;
 }) {
   const headingId = `${id}-heading`;
   return (
-    <Card variant="outlined" component="section" aria-labelledby={headingId}>
-      <CardContent>
+    <Card
+      variant="outlined"
+      component="section"
+      aria-labelledby={headingId}
+      sx={
+        emphasis ? { borderTop: 3, borderTopColor: 'primary.main' } : undefined
+      }
+    >
+      <CardContent sx={{ '&:last-child': { pb: 2 } }}>
         <Typography id={headingId} variant="h6" component="h2" sx={{ mb: 1.5 }}>
           {title}
         </Typography>
@@ -44,7 +54,8 @@ export function DetailList({ children }: { readonly children: ReactNode }) {
         display: 'grid',
         gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'max-content 1fr' },
         columnGap: 3,
-        rowGap: { xs: 0.5, sm: 1 },
+        alignItems: 'baseline',
+        rowGap: { xs: 0.5, sm: 1.25 },
       }}
     >
       {children}
@@ -64,7 +75,12 @@ export function DetailItem({
       <Typography
         component="dt"
         variant="body2"
-        sx={{ color: 'text.secondary', mt: { xs: 1, sm: 0 } }}
+        sx={{
+          color: 'text.secondary',
+          mt: { xs: 1, sm: 0 },
+          // Aligns the label's baseline with the larger value beside it.
+          lineHeight: { sm: 1.5 },
+        }}
       >
         {label}
       </Typography>

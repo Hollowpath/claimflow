@@ -108,7 +108,11 @@ export function ClaimActions({
     submitBlockedReason !== undefined && actions.includes('SUBMIT');
 
   return (
-    <Section id="actions" title={needsComment ? 'Decision' : 'Next step'}>
+    <Section
+      id="actions"
+      title={needsComment ? 'Decision' : 'Next step'}
+      emphasis
+    >
       <Stack spacing={2}>
         {needsComment && (
           <Field
@@ -134,18 +138,31 @@ export function ClaimActions({
             return (
               <Button
                 key={action}
+                // Reject is a decision, not a status: it stays neutral so red
+                // is kept for status.
                 variant={action === 'REJECT' ? 'outlined' : 'contained'}
-                color={action === 'REJECT' ? 'error' : 'primary'}
+                color={action === 'REJECT' ? 'inherit' : 'primary'}
                 disabled={busy !== null || blocked}
                 {...(blocked ? { 'aria-describedby': reasonId } : {})}
                 onClick={() => void perform(action)}
-                sx={{ width: { xs: '100%', sm: 'auto' } }}
+                sx={{
+                  width: { xs: '100%', sm: 'auto' },
+                  ...(needsComment && { flex: { sm: 1 } }),
+                  ...(action === 'REJECT' && {
+                    borderColor: 'text.secondary',
+                  }),
+                }}
               >
                 {busy === action ? 'Working…' : actionLabels[action]}
               </Button>
             );
           })}
         </Stack>
+        {actions.includes('START_REVIEW') && (
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Then add a comment and approve or reject.
+          </Typography>
+        )}
         {showReason && (
           <Typography
             id={reasonId}

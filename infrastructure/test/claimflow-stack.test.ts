@@ -2207,13 +2207,36 @@ describe('ClaimFlowStack', () => {
 
     it('uses the ClaimFlow palette and only supported hosted UI CSS', () => {
       expect(CLAIMFLOW_HOSTED_UI_CSS).toMatch(
-        /\.submitButton-customizable \{[^}]*background-color: #1e40af/,
+        /\.submitButton-customizable \{[^}]*background-color: #1d3a7a/,
       );
       const focus = /\.inputField-customizable:focus \{([^}]*)\}/.exec(
         CLAIMFLOW_HOSTED_UI_CSS,
       )?.[1];
-      expect(focus).toContain('border: 2px solid #1e40af;');
+      expect(focus).toContain('border: 2px solid #1d3a7a;');
       expect(focus).toContain('outline: 0;');
+      // Review Desk's light palette: hover, text, input boundary, banner.
+      const rule = (selector: string) =>
+        new RegExp(`${selector.replace(/[.:]/g, '\\$&')} \\{([^}]*)\\}`).exec(
+          CLAIMFLOW_HOSTED_UI_CSS,
+        )?.[1];
+      expect(rule('.submitButton-customizable:hover')).toContain(
+        'background-color: #142a5c;',
+      );
+      expect(rule('.banner-customizable')).toContain(
+        'background-color: #1d3a7a;',
+      );
+      expect(rule('.banner-customizable')).toContain('padding: 12px');
+      expect(rule('.label-customizable')).toContain('color: #1a2230;');
+      expect(rule('.textDescription-customizable')).toContain(
+        'color: #4f5a6d;',
+      );
+      // The input boundary is #7a8396 (3.8:1 on white), not a faint hairline.
+      expect(rule('.inputField-customizable')).toContain(
+        'border: 1px solid #7a8396;',
+      );
+      // Errors stay a different colour from the ink-blue actions.
+      expect(rule('.errorMessage-customizable')).toContain('color: #d32f2f;');
+      expect(CLAIMFLOW_HOSTED_UI_CSS).not.toContain('#1e40af');
       expect(CLAIMFLOW_HOSTED_UI_CSS).not.toMatch(/outline:\s*\d+px\s*;/);
       expect(CLAIMFLOW_HOSTED_UI_CSS).not.toMatch(/@|gradient|!important/);
       expect(CLAIMFLOW_HOSTED_UI_CSS.length).toBeLessThan(3000);

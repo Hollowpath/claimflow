@@ -29,7 +29,11 @@ A Playwright test drives the manager path at phone width against the real local 
 
 ## Screenshots
 
-![A paid claim's details and history. The reviewer and the history table are outlined.](docs/screenshots/claim-detail-history.png)
+![Harbour Rail under review as Ben Tan. The amount, receipt tile, decision panel, and audit history are on one screen.](docs/screenshots/claim-under-review.png)
+
+A manager's view of one claim after **Start review**: the merchant, status, and amount lead; the receipt opens from its tile; the decision needs a comment before **Approve** or **Reject**; and the audit history sits below the evidence.
+
+![A paid claim's details and history. The reviewer and the history are outlined.](docs/screenshots/claim-detail-history.png)
 
 The outlined parts show two documented decisions (see the [domain model](docs/domain-model.md)): the **Reviewer** is copied from the employee's profile at each submission, so the claim records who it was routed to; and the **History** is append-only, so every start, decision, and payment stays attributed to who did it and when.
 
@@ -41,7 +45,7 @@ The outlined parts show two documented decisions (see the [domain model](docs/do
 | -------------------------------------------------------------------------------- |
 | ![Category limits and receipt thresholds](docs/screenshots/categories-admin.png) |
 
-Screenshots were captured from `npm run demo` (the portfolio demo) with fictional sample users and claims. They are not from the deployed AWS site. The category screenshot predates the demo scenario.
+All screenshots were captured on 6 December 2026 from `npm run demo` (the portfolio demo) in the light theme, with fictional sample users and claims. They are not from the deployed AWS site, and they show the current local interface, which may be ahead of the deployed one.
 
 ## Engineering highlights
 
