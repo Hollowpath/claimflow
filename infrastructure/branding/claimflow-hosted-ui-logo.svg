@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="56" viewBox="0 0 214 56" role="img" aria-label="ClaimFlow">
+  <title>ClaimFlow</title>
+  <defs>
+    <mask id="check" maskUnits="userSpaceOnUse" x="0" y="8" width="40" height="40">
+      <rect x="0" y="8" width="40" height="40" rx="10" fill="#fff"/>
+      <path transform="translate(0 8)" d="M11.25 21.25l6.25 6.25 11.25-13.75" stroke="#000" stroke-width="4.375" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <rect x="0" y="8" width="40" height="40" rx="10" fill="#fff" mask="url(#check)"/>
+  <text x="54" y="28" dominant-baseline="central" fill="#fff" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' font-size="33" font-weight="700" letter-spacing="-0.33">ClaimFlow</text>
+</svg>
