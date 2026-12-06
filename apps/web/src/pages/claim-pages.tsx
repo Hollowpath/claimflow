@@ -14,6 +14,7 @@ import {
 
 import { api } from '../api/claimflow';
 import { ClaimActions } from '../components/claim-actions';
+import { ClaimHeader } from '../components/claim-header';
 import { ClaimDetails } from '../components/claim-details';
 import { ClaimEditor } from '../components/claim-editor';
 import { ClaimForm, type ClaimFormSubmission } from '../components/claim-form';
@@ -27,12 +28,9 @@ import {
 import { ReceiptPanel } from '../components/receipt-panel';
 import { RequireRole } from '../components/require-role';
 import { ErrorNotice, Loading } from '../components/ui';
-import { nextStepText } from '../lib/format';
 import { useResource } from '../lib/use-resource';
-import { useCurrentUser } from '../session';
 import { PageHeader } from '../ui/page-header';
 import { Section } from '../ui/section';
-import { StatusChip } from '../ui/status-chip';
 
 const unsavedReason = 'Save or cancel your changes before submitting.';
 
@@ -154,12 +152,10 @@ function ClaimDetail({
   readonly onChange: (claim: ClaimDto) => void;
   readonly onReload: () => void;
 }) {
-  const user = useCurrentUser();
   const navigate = useNavigate();
   const history = useClaimHistory(claim.claimId, claim.version);
   // Reported by the form while it is open: edits that are not saved yet.
   const [unsaved, setUnsaved] = useState(false);
-  const isOwner = claim.employee.userId === user.userId;
   const editing = editRequested && claim.permissions.canEdit;
   const claimPath = `/claims/${claim.claimId}`;
   // The next-step and delete controls only exist for some claims and users.
@@ -168,12 +164,8 @@ function ClaimDetail({
 
   return (
     <>
-      <PageHeader
-        title={claim.merchant ?? 'Untitled claim'}
-        subtitle={`${
-          isOwner ? 'Your claim' : `Claim by ${claim.employee.displayName}`
-        } · ${nextStepText(claim)}`}
-        status={<StatusChip status={claim.status} />}
+      <ClaimHeader
+        claim={claim}
         actions={
           claim.permissions.canEdit && !editing ? (
             <Button
@@ -246,7 +238,16 @@ function ClaimDetail({
             />
           </Box>
           {hasActions && (
-            <Stack spacing={2} sx={{ gridArea: 'actions', minWidth: 0 }}>
+            <Stack
+              spacing={2}
+              sx={{
+                gridArea: 'actions',
+                minWidth: 0,
+                // Stays in view beside the evidence while the reviewer reads.
+                position: { md: 'sticky' },
+                top: { md: 16 },
+              }}
+            >
               <ClaimActions
                 claim={claim}
                 onChange={onChange}

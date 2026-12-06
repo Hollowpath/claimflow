@@ -41,42 +41,44 @@ export const CLAIMFLOW_WEB_CLIENT_NAME = 'ClaimFlowWeb';
 /**
  * Classic hosted UI CSS, limited to the class names and properties the service
  * accepts (no @media, so no dark mode; no font-family, so Cognito's own font).
- * Colours match the web theme's light scheme: primary #1e40af, hover #162f84.
+ * Colours match the web theme's light scheme (Review Desk, apps/web
+ * src/ui/theme.ts): primary #1d3a7a, hover #142a5c, text #1a2230 and #4f5a6d.
+ * The input border is #7a8396 (3.8:1 on white), the focus border is 2 px.
  */
 export const CLAIMFLOW_HOSTED_UI_CSS = `.background-customizable {
   background-color: #ffffff;
 }
 .banner-customizable {
-  background-color: #1e40af;
+  background-color: #1d3a7a;
   padding: 12px 12px 12px 12px;
 }
 .label-customizable {
   font-weight: 600;
-  color: rgba(0, 0, 0, 0.87);
+  color: #1a2230;
 }
 .textDescription-customizable {
-  color: rgba(0, 0, 0, 0.6);
+  color: #4f5a6d;
   font-size: 14px;
 }
 .inputField-customizable {
   background-color: #ffffff;
-  color: rgba(0, 0, 0, 0.87);
-  border: 1px solid rgba(0, 0, 0, 0.23);
+  color: #1a2230;
+  border: 1px solid #7a8396;
   height: 40px;
 }
 .inputField-customizable:focus {
-  border: 2px solid #1e40af;
+  border: 2px solid #1d3a7a;
   outline: 0;
 }
 .submitButton-customizable {
-  background-color: #1e40af;
+  background-color: #1d3a7a;
   color: #ffffff;
   font-weight: bold;
   height: 40px;
   width: 100%;
 }
 .submitButton-customizable:hover {
-  background-color: #162f84;
+  background-color: #142a5c;
   color: #ffffff;
 }
 .errorMessage-customizable {

@@ -128,6 +128,8 @@ After PR #19, with the hosted UI branding deployed:
 
 The hosted page at about 390 px width and its error-message styling were not verified. Cognito still supplies the Arial font and the grey area around the card, and there is no ClaimFlow logo or name and no dark mode.
 
+The observation above describes the page as deployed on that date. The source CSS has since moved to the Review Desk palette (`#1d3a7a`, hover `#142a5c`). The stack tests assert those values, but the new styling has not been deployed, so it has not been checked on the live hosted page, on a keyboard-focused input, at about 390 px, or for error messages.
+
 **Limits.**
 
 - The asynchronous deletions support the publisher → EventBridge → cleanup-worker path only. The receipt janitor, the scheduled outbox sweeper, and the S3 lifecycle rule were not separately verified.

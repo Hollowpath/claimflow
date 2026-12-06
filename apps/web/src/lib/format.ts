@@ -103,6 +103,20 @@ export function formatAge(
   return days === 1 ? '1 day ago' : `${days} days ago`;
 }
 
+/** The short file-type label shown on a receipt tile: PDF, JPG, or PNG. */
+export function receiptTypeLabel(contentType: string): string {
+  switch (contentType) {
+    case 'application/pdf':
+      return 'PDF';
+    case 'image/jpeg':
+      return 'JPG';
+    case 'image/png':
+      return 'PNG';
+    default:
+      return 'FILE';
+  }
+}
+
 export function formatFileSize(bytes: number): string {
   if (bytes < 1024) {
     return `${bytes} B`;

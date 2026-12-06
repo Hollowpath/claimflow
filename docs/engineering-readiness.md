@@ -98,6 +98,15 @@ This update records the later release and deployment state. It does not repeat o
 - **Screenshots.** The four README screenshots were updated with the redesign. They remain local-demo images with fictional data, not deployed-site evidence.
 - **Not changed or not claimed.** This remains a portfolio release, not a claim of production readiness. The deployed checks below were manual and are not repeatable from the repository.
 
+### Review Desk interface and screenshots update (6 December 2026)
+
+This update records a local presentation change. It does not repeat or replace any earlier check, and nothing was deployed.
+
+- **Interface.** The web theme and the claim page were redesigned ("Review Desk"): a header with merchant, status, and amount; a receipt tile; a decision panel; and the history as a compact event list instead of a table. Business rules, the API, and the infrastructure resources are unchanged.
+- **Hosted UI CSS.** `CLAIMFLOW_HOSTED_UI_CSS` was moved to the same light palette in source (`#1d3a7a`, hover `#142a5c`). It is not deployed, so the 14 November 2026 observation of the hosted page above still describes the last deployed page. The new styling is unverified on the live page.
+- **Local checks.** The repository checks, the infrastructure stack tests, and the Playwright manager test (`npm run test:e2e`) passed on the working tree, and the claim, list, and signed-out screens were reviewed in Chromium at 1280 px and 390 px in light and dark. These are local checks, not deployment evidence.
+- **Screenshots.** The README screenshots were retaken from `npm run demo` with fictional data, and a new lead screenshot shows Harbour Rail under review as Ben Tan. They are not from the AWS deployment.
+
 ## Deployment and operations evidence
 
 - **Deployment.** The AWS stack (API, authentication, data, hosting, asynchronous processing, alarms) is deployed manually in `ap-southeast-1`. The CDK tests synthesize the stack locally and check the template, not the behavior of deployed resources.

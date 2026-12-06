@@ -4,15 +4,21 @@ import {
   type ClaimDto,
 } from '@claimflow/contracts';
 import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import MuiLink from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import type { SxProps, Theme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import type { ApiError } from '../api/client';
 import { api } from '../api/claimflow';
-import { formatDateTime, formatFileSize } from '../lib/format';
+import {
+  formatDateTime,
+  formatFileSize,
+  receiptTypeLabel,
+} from '../lib/format';
 import { toApiError } from '../lib/use-resource';
 import { useSession } from '../session';
 import { ConfirmDialog } from '../ui/confirm-dialog';
@@ -110,14 +116,18 @@ export function ReceiptPanel({
           No receipt attached.
         </Typography>
       ) : (
-        <Stack spacing={0.5} sx={{ mb: editable ? 2 : 0 }}>
+        <ReceiptTile
+          fileLabel={receiptTypeLabel(receipt.contentType)}
+          meta={`${formatFileSize(receipt.sizeBytes)} · added ${formatDateTime(receipt.attachedAt)}`}
+          spaced={editable}
+        >
           {authMode === 'cognito' ? (
             <MuiLink
               component="button"
               type="button"
               disabled={busy}
               onClick={() => void openReceipt()}
-              sx={{ alignSelf: 'flex-start', textAlign: 'left' }}
+              sx={tileLinkSx}
             >
               {receipt.fileName}
             </MuiLink>
@@ -126,16 +136,12 @@ export function ReceiptPanel({
               href={api.receiptUrl(claim.claimId)}
               target="_blank"
               rel="noopener noreferrer"
-              sx={{ alignSelf: 'flex-start', overflowWrap: 'anywhere' }}
+              sx={tileLinkSx}
             >
               {receipt.fileName}
             </MuiLink>
           )}
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {formatFileSize(receipt.sizeBytes)} · added{' '}
-            {formatDateTime(receipt.attachedAt)}
-          </Typography>
-        </Stack>
+        </ReceiptTile>
       )}
 
       {editable && (
@@ -210,5 +216,102 @@ export function ReceiptPanel({
         />
       )}
     </Section>
+  );
+}
+
+/**
+ * The link that opens the receipt, stretched over its whole tile so the tile
+ * is one large target and one tab stop. The accessible name stays the file
+ * name; the keyboard focus ring is drawn around the tile.
+ */
+const tileLinkSx: SxProps<Theme> = {
+  display: 'block',
+  alignSelf: 'flex-start',
+  textAlign: 'left',
+  fontSize: '1rem',
+  fontWeight: 600,
+  overflowWrap: 'anywhere',
+  outline: 'none',
+  '&::after': {
+    content: '""',
+    position: 'absolute',
+    inset: 0,
+    borderRadius: 'inherit',
+  },
+  '&:focus-visible::after': {
+    outline: '3px solid',
+    outlineColor: 'primary.main',
+    outlineOffset: 2,
+  },
+};
+
+/**
+ * The receipt as evidence: a file-type badge, the file name as the opening
+ * action, its size and date, and a visible "Open receipt" cue.
+ */
+function ReceiptTile({
+  fileLabel,
+  meta,
+  children,
+  spaced,
+}: {
+  readonly fileLabel: string;
+  readonly meta: string;
+  readonly children: ReactNode;
+  /** Leaves room for the upload controls beneath. */
+  readonly spaced: boolean;
+}) {
+  return (
+    <Box
+      sx={{
+        position: 'relative',
+        display: 'flex',
+        gap: 2,
+        alignItems: 'center',
+        p: 2,
+        bgcolor: 'background.inset',
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: 2,
+        '&:hover': { borderColor: 'primary.main' },
+        mb: spaced ? 2 : 0,
+      }}
+    >
+      <Box
+        aria-hidden
+        sx={{
+          flexShrink: 0,
+          width: 48,
+          height: 60,
+          display: 'grid',
+          placeItems: 'center',
+          bgcolor: 'background.paper',
+          border: 1,
+          borderColor: 'divider',
+          borderTop: 4,
+          borderTopColor: 'primary.main',
+          borderRadius: 1,
+          fontSize: '0.75rem',
+          fontWeight: 700,
+          letterSpacing: '0.04em',
+          color: 'primary.main',
+        }}
+      >
+        {fileLabel}
+      </Box>
+      <Box sx={{ minWidth: 0 }}>
+        {children}
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {meta}
+        </Typography>
+        <Typography
+          aria-hidden
+          variant="body2"
+          sx={{ color: 'primary.main', fontWeight: 600, mt: 0.5 }}
+        >
+          Open receipt ↗
+        </Typography>
+      </Box>
+    </Box>
   );
 }

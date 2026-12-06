@@ -57,8 +57,10 @@ describe('claim detail header', () => {
     expect(title).toBeInTheDocument();
     expect(screen.getByText('Submitted')).toBeInTheDocument();
     expect(
-      screen.getByText('Your claim · Waiting for Ben Tan to start the review'),
+      screen.getByText('Waiting for Ben Tan to start the review'),
     ).toBeInTheDocument();
+    // The amount sits in the header, beside the merchant and status.
+    expect(screen.getByText('RM 125.50')).toBeInTheDocument();
     expect(screen.queryByText(/version/i)).toBeNull();
   });
 
@@ -73,10 +75,12 @@ describe('claim detail header', () => {
     );
     renderApp('/claims/c-1');
     expect(
-      await screen.findByText(
-        'Claim by Aisha Rahman · Being reviewed by Ben Tan',
-      ),
+      await screen.findByText('Being reviewed by Ben Tan'),
     ).toBeInTheDocument();
+    // The employee is named in the header's facts for any viewer.
+    const header = screen.getByRole('group', { name: 'Claim summary' });
+    expect(within(header).getByText('Employee')).toBeInTheDocument();
+    expect(within(header).getByText('Aisha Rahman')).toBeInTheDocument();
   });
 
   it('titles a claim without a merchant', async () => {
@@ -155,13 +159,10 @@ describe('claim details', () => {
     const terms = within(details)
       .getAllByRole('term')
       .map((term) => term.textContent);
+    // Merchant, amount, employee, category and date are in the header, so
+    // the section holds only the remaining facts.
     expect(terms).toEqual([
-      'Amount',
-      'Category',
-      'Expense date',
-      'Merchant',
       'Business purpose',
-      'Employee',
       'Reviewer',
       'Submitted',
       'Decided',
@@ -169,15 +170,13 @@ describe('claim details', () => {
     const values = within(details)
       .getAllByRole('definition')
       .map((value) => value.textContent?.replace(/\s+/g, ' '));
-    expect(values.slice(0, 7)).toEqual([
-      'RM 125.50',
-      'Travel',
-      '10 Oct 2026',
-      'City Taxi',
-      'Client visit',
-      'Aisha Rahman',
-      'Ben Tan',
-    ]);
+    expect(values.slice(0, 2)).toEqual(['Client visit', 'Ben Tan']);
+    const header = screen.getByRole('group', { name: 'Claim summary' });
+    const facts = within(header)
+      .getAllByRole('definition')
+      .map((value) => value.textContent);
+    expect(facts).toEqual(['Aisha Rahman', 'Travel', '10 Oct 2026']);
+    expect(within(header).getByText('RM 125.50')).toBeInTheDocument();
   });
 
   it('shows a dash for missing facts and explains an unassigned reviewer', async () => {
@@ -195,20 +194,16 @@ describe('claim details', () => {
     const values = within(details)
       .getAllByRole('definition')
       .map((value) => value.textContent);
-    expect(values).toEqual([
-      '—',
-      '—',
-      '—',
-      'City Taxi',
-      '—',
-      'Aisha Rahman',
-      'Assigned on submission',
-    ]);
+    expect(values).toEqual(['—', 'Assigned on submission']);
+    const facts = within(screen.getByRole('group', { name: 'Claim summary' }))
+      .getAllByRole('definition')
+      .map((value) => value.textContent);
+    expect(facts).toEqual(['Aisha Rahman', '—', '—']);
   });
 });
 
 describe('claim history', () => {
-  it('shows each accepted change as a row in a table, oldest first', async () => {
+  it('shows each accepted change as an event in a list, oldest first', async () => {
     mocked.getClaim.mockResolvedValue(
       claim({ status: 'APPROVED', permissions: noActions }),
     );
@@ -234,19 +229,14 @@ describe('claim history', () => {
       ]),
     );
     renderApp('/claims/c-1');
-    const table = await screen.findByRole('table', { name: 'Claim history' });
-    expect(
-      within(table)
-        .getAllByRole('columnheader')
-        .map((header) => header.textContent),
-    ).toEqual(['When', 'Who', 'Action', 'Status change', 'Comment']);
-
-    const rows = within(table).getAllByRole('row').slice(1);
+    const list = await screen.findByRole('list', { name: 'Claim history' });
+    const rows = within(list).getAllByRole('listitem');
     expect(rows).toHaveLength(3);
     expect(within(rows[0]!).getByText('Created draft')).toBeInTheDocument();
     expect(within(rows[1]!).getByText('Submitted')).toBeInTheDocument();
     expect(within(rows[1]!).getByText('Draft → Submitted')).toBeInTheDocument();
-    expect(within(rows[2]!).getByText('Ben Tan')).toBeInTheDocument();
+    expect(within(rows[2]!).getByText('Approved')).toBeInTheDocument();
+    expect(within(rows[2]!).getByText(/Ben Tan/)).toBeInTheDocument();
     expect(
       within(rows[2]!).getByText('Under review → Approved'),
     ).toBeInTheDocument();
@@ -390,7 +380,7 @@ describe('rejection reason', () => {
       ]),
     );
     renderApp('/claims/c-1');
-    await screen.findByRole('table', { name: 'Claim history' });
+    await screen.findByRole('list', { name: 'Claim history' });
     expect(screen.queryByRole('status')).toBeNull();
   });
 });

@@ -69,6 +69,12 @@ describe('initial GET /session with Cognito sign-in', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent(/sign-in has ended/i);
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument();
+    // The screen says what ClaimFlow is for, beside the unchanged action.
+    expect(
+      screen.getByText(
+        'ClaimFlow is where employees submit expense claims and managers review them.',
+      ),
+    ).toBeInTheDocument();
     expect(screen.queryByText(/Cannot reach/)).not.toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(tokenFetch).toHaveBeenCalledTimes(1);

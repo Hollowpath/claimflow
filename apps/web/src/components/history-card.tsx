@@ -1,15 +1,12 @@
 import type { ClaimDto, ClaimHistoryEntryDto } from '@claimflow/contracts';
 import Alert from '@mui/material/Alert';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import { api } from '../api/claimflow';
 import { formatDateTime, historyLabels, statusLabels } from '../lib/format';
 import { useResource } from '../lib/use-resource';
-import { DataTable, RowHeader } from '../ui/data-table';
 import { Section } from '../ui/section';
 import { ErrorNotice, Loading } from './ui';
 
@@ -35,7 +32,18 @@ export function useClaimHistory(claimId: string, version: number) {
 
 export type ClaimHistory = ReturnType<typeof useClaimHistory>;
 
-/** The history as a table: each row is one accepted change. */
+/** The actions that settle a claim: they carry the reviewer's reasoning. */
+const decisionActions: ReadonlySet<ClaimHistoryEntryDto['action']> = new Set([
+  'APPROVE',
+  'REJECT',
+]);
+
+/**
+ * The history as a compact event list, oldest first: each item is one accepted
+ * change with its action, who and when, the status it moved to, and any
+ * comment. Decisions stand out, and comments wrap inside the item, so the
+ * list never scrolls sideways.
+ */
 export function HistoryCard({ history }: { readonly history: ClaimHistory }) {
   return (
     <Section id="history" title="History">
@@ -49,37 +57,138 @@ export function HistoryCard({ history }: { readonly history: ClaimHistory }) {
             No history has been recorded yet.
           </Typography>
         ) : (
-          <DataTable label="Claim history">
-            <TableHead>
-              <TableRow>
-                <TableCell>When</TableCell>
-                <TableCell>Who</TableCell>
-                <TableCell>Action</TableCell>
-                <TableCell>Status change</TableCell>
-                <TableCell>Comment</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {history.data.map((entry) => (
-                <TableRow key={entry.version}>
-                  <RowHeader>{formatDateTime(entry.occurredAt)}</RowHeader>
-                  <TableCell>{entry.actor.displayName}</TableCell>
-                  <TableCell>{historyLabels[entry.action]}</TableCell>
-                  <TableCell>
-                    {entry.fromStatus !== undefined &&
-                    entry.fromStatus !== entry.toStatus
-                      ? `${statusLabels[entry.fromStatus]} → ${statusLabels[entry.toStatus]}`
-                      : '—'}
-                  </TableCell>
-                  <TableCell sx={{ minWidth: 200, whiteSpace: 'pre-wrap' }}>
-                    {entry.comment ?? '—'}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </DataTable>
+          <Box
+            component="ol"
+            role="list"
+            aria-label="Claim history"
+            sx={{ listStyle: 'none', m: 0, p: 0 }}
+          >
+            {history.data.map((entry, index) => (
+              <HistoryEvent
+                key={entry.version}
+                entry={entry}
+                last={index === history.data.length - 1}
+              />
+            ))}
+          </Box>
         ))}
     </Section>
+  );
+}
+
+function HistoryEvent({
+  entry,
+  last,
+}: {
+  readonly entry: ClaimHistoryEntryDto;
+  readonly last: boolean;
+}) {
+  const decision = decisionActions.has(entry.action);
+  const transition =
+    entry.fromStatus !== undefined && entry.fromStatus !== entry.toStatus
+      ? `${statusLabels[entry.fromStatus]} → ${statusLabels[entry.toStatus]}`
+      : undefined;
+  return (
+    <Box
+      component="li"
+      sx={{
+        position: 'relative',
+        display: 'grid',
+        gridTemplateColumns: '16px minmax(0, 1fr)',
+        columnGap: 1.5,
+        pb: last ? 0 : 2,
+        // The thread joining one event to the next.
+        '&::before': last
+          ? undefined
+          : {
+              content: '""',
+              position: 'absolute',
+              left: 7,
+              top: 14,
+              bottom: -2,
+              width: 2,
+              bgcolor: 'divider',
+            },
+      }}
+    >
+      <Box
+        aria-hidden
+        sx={{
+          mt: '5px',
+          width: 16,
+          height: 16,
+          boxSizing: 'border-box',
+          borderRadius: '50%',
+          border: 2,
+          borderColor: decision ? 'primary.main' : 'text.secondary',
+          bgcolor: decision ? 'primary.main' : 'background.paper',
+          zIndex: 1,
+        }}
+      />
+      <Box sx={{ minWidth: 0 }}>
+        <Stack
+          direction="row"
+          useFlexGap
+          sx={{
+            flexWrap: 'wrap',
+            columnGap: 1.5,
+            rowGap: 0.25,
+            alignItems: 'baseline',
+            justifyContent: 'space-between',
+          }}
+        >
+          <Typography
+            component="span"
+            sx={{ fontWeight: decision ? 700 : 600 }}
+          >
+            {historyLabels[entry.action]}
+          </Typography>
+          <Typography
+            component="time"
+            dateTime={entry.occurredAt}
+            variant="body2"
+            sx={{
+              color: 'text.secondary',
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            {formatDateTime(entry.occurredAt)}
+          </Typography>
+        </Stack>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {entry.actor.displayName}
+          {transition === undefined ? null : ' · '}
+          {transition === undefined ? null : (
+            <Box
+              component="span"
+              sx={{ color: 'text.primary', whiteSpace: 'nowrap' }}
+            >
+              {transition}
+            </Box>
+          )}
+        </Typography>
+        {entry.comment === undefined ? null : (
+          <Typography
+            component="blockquote"
+            sx={{
+              m: 0,
+              mt: 1,
+              px: 1.5,
+              py: 1,
+              bgcolor: decision ? 'background.inset' : undefined,
+              borderLeft: 3,
+              borderLeftColor: decision ? 'primary.main' : 'divider',
+              borderRadius: '0 8px 8px 0',
+              whiteSpace: 'pre-wrap',
+              overflowWrap: 'anywhere',
+              fontSize: decision ? '1rem' : '0.9375rem',
+            }}
+          >
+            {entry.comment}
+          </Typography>
+        )}
+      </Box>
+    </Box>
   );
 }
 

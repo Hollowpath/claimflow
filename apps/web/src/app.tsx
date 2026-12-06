@@ -133,11 +133,23 @@ function SignIn() {
 
   const message = error ?? authError;
   return (
-    <Card variant="outlined" sx={{ maxWidth: 480, mx: 'auto' }}>
+    <Card
+      variant="outlined"
+      sx={{
+        maxWidth: 480,
+        mx: 'auto',
+        borderTop: 3,
+        borderTopColor: 'primary.main',
+      }}
+    >
       <CardContent>
         <Stack spacing={2}>
           <Typography variant="h5" component="h1">
             Sign in to ClaimFlow
+          </Typography>
+          <Typography>
+            ClaimFlow is where employees submit expense claims and managers
+            review them.
           </Typography>
           <Typography sx={{ color: 'text.secondary' }}>
             You sign in on the secure ClaimFlow sign-in page and come back here.
