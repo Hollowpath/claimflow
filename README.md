@@ -45,7 +45,7 @@ The outlined parts show two documented decisions (see the [domain model](docs/do
 | -------------------------------------------------------------------------------- |
 | ![Category limits and receipt thresholds](docs/screenshots/categories-admin.png) |
 
-All screenshots were captured on 6 December 2026 from `npm run demo` (the portfolio demo) in the light theme, with fictional sample users and claims. They are not from the deployed AWS site, and they show the current local interface, which may be ahead of the deployed one.
+All screenshots were captured on 6 December 2026 from `npm run demo` (the portfolio demo) in the light theme, with fictional sample users and claims. They are not from the deployed AWS site, and they show the local interface. The Review Desk interface was deployed on 6 December 2026 (see [the testing guide](docs/testing.md#manual-aws-browser-verification)), but these images remain local-demo evidence.
 
 ## Engineering highlights
 
@@ -225,7 +225,7 @@ npm run build
 **AWS deployment**
 
 - It uses the default CloudFront domain, with no custom domain or WAF.
-- The manual browser verifications (below) cover a limited set of flows, and no automated test exercises the deployed environment. The receipt janitor and the scheduled outbox sweeper have not been separately verified against the deployed environment. The hosted Cognito sign-in page has not been checked at about 390 px width or for its error styling; Cognito controls its font and grey surround, and it has no ClaimFlow logo or name and no dark mode.
+- The manual browser verifications (below) cover a limited set of flows, and no automated test exercises the deployed environment. The receipt janitor and the scheduled outbox sweeper have not been separately verified against the deployed environment. The classic Cognito sign-in page shows the ClaimFlow wordmark, and the logo rendering and keyboard focus on the Email and Password fields were checked on desktop and at about 390 px width. Its error styling has not been verified. Cognito controls its font and the grey surround, and the page is light-only, with no dark mode.
 - Deployments are manual and never run automatically.
 
 ## AWS deployment
