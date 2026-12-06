@@ -126,9 +126,13 @@ After PR #19, with the hosted UI branding deployed:
 - Employee sign-in returned through the callback to ClaimFlow, which showed Demo Employee and loaded My claims without browser console errors, and no claim was changed;
 - after sign-out, the next sign-in attempt loaded the branded page again.
 
-The hosted page at about 390 px width and its error-message styling were not verified. Cognito still supplies the Arial font and the grey area around the card, and there is no ClaimFlow logo or name and no dark mode.
+On that date the hosted page at about 390 px width and its error-message styling were not verified. Cognito supplied the Arial font and the grey area around the card, and there was no ClaimFlow logo or name and no dark mode (the logo was added on 6 December 2026, below; the Arial font, the grey surround, and the lack of dark mode are Cognito's and unchanged).
 
-The observation above describes the page as deployed on that date. The source CSS has since moved to the Review Desk palette (`#1d3a7a`, hover `#142a5c`). The stack tests assert those values, but the new styling has not been deployed, so it has not been checked on the live hosted page, on a keyboard-focused input, at about 390 px, or for error messages.
+The observation above describes the page as deployed on that date. The source CSS later moved to the Review Desk palette (`#1d3a7a`, hover `#142a5c`), which the stack tests assert. That styling and the logo were deployed on 6 December 2026 and checked separately, as below.
+
+**6 December 2026, Review Desk rollout.** PR #31's web bundle (`assets/index-BtWBmBdx.js`) was served by CloudFront after the invalidation. The CDK diff showed only the Cognito branding CSS. The owner then verified, with fictional data: the signed-out page, Cognito sign-in, My claims, and the redesigned header, receipt tile, and history timeline on one existing fictional claim. Receipt retrieval was **not** verified in this check.
+
+**6 December 2026, logo follow-up.** The owner applied the logo (mark and wordmark) together with the existing CSS to `ClaimFlowWeb` outside CDK. AWS returned a logo URL and confirmed that the CSS matched the repository. The owner confirmed that the logo rendered without clipping on desktop and at about 390 px, and that the Email and Password fields showed visible keyboard focus. Not recorded: the focused Sign in button and Forgot password link, error-message styling, and the dark-mode and other-browser behavior. The logo must be rechecked after any CDK deployment that changes the branding attachment, and restoring a page that originally had no logo remains unverified (see [the branding runbook](../infrastructure/branding/README.md)).
 
 **Limits.**
 
