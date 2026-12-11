@@ -25,7 +25,7 @@ Open http://localhost:5173 and click **Open Ben Tan's review queue (demo)** (or 
 
 `npm run demo` keeps its data in `.local/demo/`, separate from `npm run dev`, and recreates the three sample claims every time it starts, so each run begins at the same point. It only wipes a folder that it created (marked by a `.claimflow-demo` file) and refuses any other non-empty folder. It uses the same ports as `npm run dev` (3001 and 5173), so stop one before starting the other. The demo user shortcut exists only in local sample-user mode; deployed sign-in through Cognito is unchanged.
 
-A Playwright test drives the manager path at phone width against the real local UI and API, with its own data on ports 3101 and 5174: `npm run test:e2e` (the first run needs `npx playwright install chromium`). It stops with a message if either port is in use. See [Testing](docs/testing.md).
+A Playwright test drives the manager path at phone width against the real local UI and API, with its own data on ports 3101 and 5174: `npm run test:e2e` (the first run needs `npx playwright install chromium`). CI runs it on every push and pull request. It stops with a message if either port is in use. See [Testing](docs/testing.md).
 
 ## Screenshots
 
