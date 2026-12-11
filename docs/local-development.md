@@ -36,7 +36,7 @@ npm start        # http://localhost:3001
 
 `npm run demo` starts the same two processes with sample claims in `.local/demo/` instead of `.local/`, so your own local data from `npm run dev` is untouched. Each start recreates that folder's database and receipts from `services/api/src/adapters/local/demo-seed.ts`: a submitted claim assigned to Ben Tan, a rejected claim with a comment saying what to fix, and a paid claim. It refuses to use a non-empty folder that it did not create (it has no `.claimflow-demo` marker). `http://localhost:5173/demo/review` signs in as Ben Tan and opens the review queue; it works only with sample-user sign-in.
 
-`npm run test:e2e` runs the Playwright test on ports 3101 (API) and 5174 (web) with data in `.local/e2e/`. It checks the ports first and stops if either is in use. Install the browser once with `npx playwright install chromium`.
+`npm run test:e2e` runs the Playwright test on ports 3101 (API) and 5174 (web) with data in `.local/e2e/`. It checks the ports first and stops if either is in use. Install the browser once with `npx playwright install chromium`. CI runs the same command on the local app only.
 
 ### Configuration
 
