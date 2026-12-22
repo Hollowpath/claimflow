@@ -1,6 +1,7 @@
 # ClaimFlow
 
-[![CI](https://github.com/Hollowpath/claimflow/actions/workflows/ci.yml/badge.svg)](https://github.com/Hollowpath/claimflow/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Hollowpath/claimflow)](https://github.com/Hollowpath/claimflow/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/Hollowpath/claimflow)](LICENSE)
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/Hollowpath/badge.svg)](https://hub.xerj.org/contributors/Hollowpath)
 
 ClaimFlow manages employee expense claims from submission to reimbursement. Employees record expenses and attach receipts, managers review and decide on the claims assigned to them, and finance administrators maintain category policy and mark approved claims as paid. Every accepted change is authorized on the server and recorded in a history whose entries are never edited. Deleting an eligible draft (one that was never submitted) deletes its history with it.
@@ -12,7 +13,7 @@ This is a portfolio project, not a production system: see [Current limitations](
 ## Five-minute demo (no AWS, no sign-in)
 
 ```text
-npm install
+npm ci
 npm run demo
 ```
 
@@ -25,7 +26,7 @@ Open http://localhost:5173 and click **Open Ben Tan's review queue (demo)** (or 
 
 `npm run demo` keeps its data in `.local/demo/`, separate from `npm run dev`, and recreates the three sample claims every time it starts, so each run begins at the same point. It only wipes a folder that it created (marked by a `.claimflow-demo` file) and refuses any other non-empty folder. It uses the same ports as `npm run dev` (3001 and 5173), so stop one before starting the other. The demo user shortcut exists only in local sample-user mode; deployed sign-in through Cognito is unchanged.
 
-A Playwright test drives the manager path at phone width against the real local UI and API, with its own data on ports 3101 and 5174: `npm run test:e2e` (the first run needs `npx playwright install chromium`). CI runs it on every push and pull request. It stops with a message if either port is in use. See [Testing](docs/testing.md).
+A Playwright test drives the manager path at phone width against the real local UI and API, with its own data on ports 3101 and 5174: `npm run test:e2e` (the first run needs `npx playwright install chromium`). CI runs it on pushes to `main`, on pull requests, and on manual runs. It stops with a message if either port is in use. See [Testing](docs/testing.md).
 
 ## Screenshots
 
@@ -49,14 +50,17 @@ All screenshots were captured on 6 December 2026 from `npm run demo` (the portfo
 
 ## Engineering highlights
 
-- **Server-side authorization and an append-only history.** Every accepted change records who, when, the status change, and any comment; entries are never edited.
-- **Pure domain layer.** Lifecycle, authorization, policy, and receipt rules live in `packages/domain`, shared by the local and AWS runtimes.
-- **Ports and adapters.** One transport-neutral API handler runs behind `node:http` locally and in Lambda on AWS.
-- **Consistency.** Optimistic concurrency, idempotent retries, and transactional DynamoDB writes.
-- **Event-driven cleanup.** DynamoDB streams, an outbox, EventBridge, and SQS with a dead-letter queue remove receipts and purge draft history asynchronously.
-- **Interface.** A responsive Material UI interface with persistent system, light, and dark colour modes, managed keyboard focus, and larger touch targets on coarse-pointer devices (not a formal accessibility claim).
-- **Infrastructure as code.** The AWS CDK (TypeScript) stack includes 17 CloudWatch alarms; deployments are manual.
-- **Testing and CI.** Automated tests per layer, and GitHub Actions for checks, build, and a production dependency audit. See [Testing](docs/testing.md) for what each layer does and does not prove.
+Each decision below links to the tests that keep it true and the document that explains it. [Testing](docs/testing.md) states what each layer does and does not prove.
+
+- **Server-side authorization and an append-only history.** Roles come from the directory, never from the request, and nobody reviews or pays their own claim. Every accepted change records who, when, the status change, and any comment; entries are never edited. Tests: [`authorization.test.ts`](packages/domain/test/authorization.test.ts), [`lifecycle.test.ts`](packages/domain/test/lifecycle.test.ts), [`aws-api.test.ts`](services/api/test/aws-api.test.ts). Documents: [domain model](docs/domain-model.md), [identity and authorization](docs/aws-architecture.md#17-identity-and-authorization).
+- **Pure domain layer.** Lifecycle, authorization, policy, and receipt rules live in `packages/domain`, shared by the local and AWS runtimes. Tests: [`packages/domain/test`](packages/domain/test/), [`schemas.test.ts`](packages/contracts/test/schemas.test.ts). Document: [ports and adapters](docs/aws-architecture.md#18-ports-and-adapters).
+- **Ports and adapters.** One transport-neutral API handler runs behind `node:http` locally and in Lambda on AWS, and the OpenAPI file is tested against the implemented routes. Tests: [`api-handler.test.ts`](services/api/test/api-handler.test.ts), [`lambda-adapter.test.ts`](services/api/test/lambda-adapter.test.ts), [`openapi.test.ts`](services/api/test/openapi.test.ts). Documents: [API guide](docs/api.md), [OpenAPI specification](docs/openapi.yaml).
+- **Consistency.** Optimistic concurrency, idempotent retries, and transactional DynamoDB writes. Tests: [`claim-mutation-coordinator.test.ts`](services/api/test/claim-mutation-coordinator.test.ts), [`dynamodb-transaction.test.ts`](services/api/test/dynamodb-transaction.test.ts), [`dynamodb-idempotency-coordinator.test.ts`](services/api/test/dynamodb-idempotency-coordinator.test.ts). Documents: [transactional write model](docs/aws-architecture.md#8-transactional-write-model), [idempotency](docs/aws-architecture.md#10-idempotency).
+- **Receipts checked on the server.** Type, size, file-type detection, and SHA-256 checksums are verified by the server rather than trusted from the client. Tests: [`receipt.test.ts`](packages/domain/test/receipt.test.ts), [`s3-receipt-inspector.test.ts`](services/api/test/s3-receipt-inspector.test.ts). Document: [receipt lifecycle](docs/aws-architecture.md#11-receipt-lifecycle).
+- **Event-driven cleanup.** DynamoDB streams, an outbox, EventBridge, and SQS with a dead-letter queue remove receipts and purge draft history asynchronously. Tests: [`outbox-publication.test.ts`](services/api/test/outbox-publication.test.ts), [`cleanup-worker-handler.test.ts`](services/api/test/cleanup-worker-handler.test.ts), [`receipt-janitor-handler.test.ts`](services/api/test/receipt-janitor-handler.test.ts). Documents: [outbox events](docs/aws-architecture.md#15-outbox-events-publication-and-recovery), [deployment evidence](docs/engineering-readiness.md#deployment-and-operations-evidence).
+- **Interface.** A responsive Material UI interface with persistent system, light, and dark colour modes, managed keyboard focus, and larger touch targets on coarse-pointer devices. Automated axe checks cover the manager claim detail and validation state; this is not a formal accessibility claim. Tests: [`manager-decision.spec.ts`](e2e/manager-decision.spec.ts), [`shell.test.tsx`](apps/web/test/shell.test.tsx). Document: [local browser evidence](docs/engineering-readiness.md#local-browser-evidence-manager-flow).
+- **Infrastructure as code.** The AWS CDK (TypeScript) stack includes 17 CloudWatch alarms; deployments are manual. Tests: [`claimflow-stack.test.ts`](infrastructure/test/claimflow-stack.test.ts) checks the synthesized template, not deployed behavior. Documents: [infrastructure README](infrastructure/README.md), [verified deployed state](docs/aws-architecture.md#verified-deployed-state).
+- **Testing and security checks.** Automated tests per layer, and GitHub Actions for checks, build, the browser test, and a production dependency audit, with Dependency Review on pull requests and CodeQL scanning. Documents: [Testing](docs/testing.md), [repository security and CI](docs/repository-security.md).
 
 ## Capabilities
 
@@ -67,6 +71,17 @@ All screenshots were captured on 6 December 2026 from `npm run demo` (the portfo
 - **Policy.** Administrators create categories and set each category's currency, maximum claim amount, receipt threshold, and availability. Unused categories can be deleted; categories in use are deactivated instead.
 - **History.** Every accepted change is recorded with who made it, when, the status change, and any comment.
 - **Integrity.** Validated lifecycle transitions, optimistic concurrency, idempotent retries, server-side receipt inspection with SHA-256 checksums, paginated lists, and structured API errors.
+
+## Technology
+
+[![Node.js 24](https://img.shields.io/badge/Node.js-24-5fa04e?logo=nodedotjs&logoColor=white)](.nvmrc)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)](tsconfig.base.json)
+[![React](https://img.shields.io/badge/React-20232a?logo=react&logoColor=61dafb)](apps/web)
+[![Material UI](https://img.shields.io/badge/Material_UI-007fff?logo=mui&logoColor=white)](apps/web)
+[![AWS CDK](https://img.shields.io/badge/AWS_CDK-ff9900?logo=amazonwebservices&logoColor=white)](infrastructure/README.md)
+[![Playwright](https://img.shields.io/badge/Playwright-2ead33?logo=playwright&logoColor=white)](e2e/manager-decision.spec.ts)
+
+A TypeScript monorepo: a React and Material UI web app (`apps/web`), a transport-neutral API (`services/api`), shared domain rules and contracts (`packages`), and an AWS CDK stack (`infrastructure`) with Lambda, DynamoDB, S3, Cognito, EventBridge, and SQS.
 
 ## Architecture
 
@@ -145,7 +160,7 @@ The design, guarantees, and verification limits behind this diagram are in [the 
 Requires Node.js 24 (see `.nvmrc`).
 
 ```text
-npm install
+npm ci
 npm run dev
 ```
 
@@ -199,6 +214,9 @@ This deletes the claims database and receipts so the default categories are recr
 
 ## Verification
 
+[![CI](https://github.com/Hollowpath/claimflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hollowpath/claimflow/actions/workflows/ci.yml?query=branch%3Amain)
+[![CodeQL](https://github.com/Hollowpath/claimflow/actions/workflows/dynamic/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Hollowpath/claimflow/security/code-scanning)
+
 ```text
 npm run format:check
 npm run typecheck
@@ -208,7 +226,7 @@ npm run test:coverage
 npm run build
 ```
 
-`npm run check` runs formatting, type-checking, lint, and tests together. GitHub Actions runs these checks, the production build, and a production dependency audit on pushes and pull requests. See [Testing](docs/testing.md) for coverage by layer.
+`npm run check` runs formatting, type-checking, lint, and tests together. The CI workflow runs these checks, the production build, the browser test, and a production dependency audit on pushes to `main`, on pull requests, and on manual runs. The GitHub checks and security settings, and the resolution of CodeQL alert #1, are recorded in [Repository security and CI](docs/repository-security.md). A separate Dependency Review workflow checks pull requests for newly introduced vulnerable dependencies (moderate or higher fails), and CodeQL code scanning is enabled in GitHub's default setup. See [Testing](docs/testing.md) for coverage by layer.
 
 ## Current limitations
 
@@ -248,11 +266,13 @@ The AWS adapters and services are also covered by automated tests that use fake 
 
 ## Documentation
 
+The [documentation index](docs/README.md) groups every page below by purpose.
+
 - [Domain model](docs/domain-model.md)
 - [API guide](docs/api.md) and [OpenAPI specification](docs/openapi.yaml)
 - [Local development](docs/local-development.md)
 - [AWS architecture](docs/aws-architecture.md) and [infrastructure README](infrastructure/README.md)
-- [Testing](docs/testing.md)
+- [Testing](docs/testing.md) and [repository security and CI](docs/repository-security.md)
 - [Portfolio readiness record](docs/engineering-readiness.md) and [security policy](SECURITY.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
