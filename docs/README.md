@@ -16,11 +16,11 @@ ClaimFlow is a portfolio project that holds only fabricated data. Dated records 
 
 ## Engineering evidence
 
-| Page                                                   | Read it for                                                                                                                                                      |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Testing](testing.md)                                  | What each test layer proves and does not prove, the risk matrix, the local end-to-end steps, and the manual AWS browser verification                             |
-| [Repository security and CI](repository-security.md)   | The automated checks, the GitHub security settings, CodeQL and the resolution of alert #1, and the open low-severity `minimatch` advisory                        |
-| [Portfolio readiness record](engineering-readiness.md) | Current status, verified deployment, and remaining limitations first, then dated evidence, provenance review, the CSRF assessment, and triggers for further work |
+| Page                                                   | Read it for                                                                                                                                                                                                                                                |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Testing](testing.md)                                  | What each test layer proves and does not prove, the risk matrix, the local end-to-end steps, and the manual AWS browser verification                                                                                                                       |
+| [Repository security and CI](repository-security.md)   | The automated checks, the GitHub security settings, CodeQL and the resolution of alert #1, and the resolved low-severity `minimatch` advisory                                                                                                              |
+| [Portfolio readiness record](engineering-readiness.md) | Current status, verified deployment, and remaining limitations first, then dated evidence (including the 22 December 2026 Dependency Review, axe, and `aws-cdk-lib` upgrade record), provenance review, the CSRF assessment, and triggers for further work |
 
 ## Operations (AWS deployment)
 
