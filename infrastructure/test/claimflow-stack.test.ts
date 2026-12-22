@@ -2216,9 +2216,9 @@ describe('ClaimFlowStack', () => {
       expect(focus).toContain('outline: 0;');
       // Review Desk's light palette: hover, text, input boundary, banner.
       const rule = (selector: string) =>
-        new RegExp(`${selector.replace(/[.:]/g, '\\$&')} \\{([^}]*)\\}`).exec(
-          CLAIMFLOW_HOSTED_UI_CSS,
-        )?.[1];
+        new RegExp(
+          `${selector.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')} \\{([^}]*)\\}`,
+        ).exec(CLAIMFLOW_HOSTED_UI_CSS)?.[1];
       expect(rule('.submitButton-customizable:hover')).toContain(
         'background-color: #142a5c;',
       );
