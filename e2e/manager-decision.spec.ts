@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const claimId = 'demo-claim-travel';
@@ -9,6 +10,22 @@ async function expectNoHorizontalOverflow(page: Page) {
     clientWidth: document.documentElement.clientWidth,
   }));
   expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+}
+
+/** The page must have no WCAG 2.x A/AA violations that axe can detect. */
+async function expectNoAxeViolations(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  // Guard against a vacuous pass: axe must actually have evaluated rules.
+  expect(results.passes.length).toBeGreaterThan(0);
+  expect(
+    results.violations.map((violation) => ({
+      id: violation.id,
+      impact: violation.impact,
+      targets: violation.nodes.map((node) => node.target.join(' ')),
+    })),
+  ).toEqual([]);
 }
 
 async function historyActions(page: Page): Promise<string[]> {
@@ -37,6 +54,7 @@ test('manager starts a review, recovers from a failed decision, and decides once
     .click();
   await expect(page).toHaveURL(new RegExp(`/claims/${claimId}$`));
   await expectNoHorizontalOverflow(page);
+  await expectNoAxeViolations(page);
 
   await page.getByRole('button', { name: 'Start review' }).click();
   await expect(page.getByText('Review started.')).toBeVisible();
@@ -52,6 +70,7 @@ test('manager starts a review, recovers from a failed decision, and decides once
   ).toBeVisible();
   expect(await historyActions(page)).not.toContain('APPROVE');
   await expectNoHorizontalOverflow(page);
+  await expectNoAxeViolations(page);
 
   // Fail the first approve before it reaches the API. The web client resends
   // a request that fails in transit once, so both attempts of this first
